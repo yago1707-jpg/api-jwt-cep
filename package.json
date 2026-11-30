@@ -2,6 +2,7 @@
   "name": "api-jwt-cep",
   "version": "1.0.0",
   "description": "API Express com login JWT, autorização por papéis, CORS, Helmet e rota /cep protegida com timeout",
+    "author": "Yago Barros, Kelvin Antonio, Flavio Kaua, Gustavo Aragao",
   "type": "module",
   "main": "src/server.js",
   "engines": {

@@ -1,5 +1,12 @@
 # API com login JWT, CORS e rota /cep protegida
 
+## Autores
+
+- Yago Barros
+- Kelvin Antonio
+- Flavio Kaua
+- Gustavo Aragao
+
 Exercício integrado das Aulas 14 e 15 (Express.js, ES Modules).
 
 - **Login JWT** em `POST /login` (senhas com hash bcrypt)
