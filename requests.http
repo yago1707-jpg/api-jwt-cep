@@ -1,0 +1,38 @@
+@base = http://localhost:3000
+
+### Login admin
+# @name loginAdmin
+POST {{base}}/login
+Content-Type: application/json
+
+{ "email": "ana@exemplo.com", "senha": "senha-do-lab" }
+
+### Login usuario comum
+# @name loginComum
+POST {{base}}/login
+Content-Type: application/json
+
+{ "email": "bruno@exemplo.com", "senha": "senha-comum" }
+
+### CEP sem token (401)
+GET {{base}}/cep/01001000
+
+### CEP com token (200)
+GET {{base}}/cep/01001000
+Authorization: Bearer {{loginComum.response.body.$.token}}
+
+### CEP invalido (400)
+GET {{base}}/cep/abc
+Authorization: Bearer {{loginComum.response.body.$.token}}
+
+### Admin com token comum (403)
+GET {{base}}/admin
+Authorization: Bearer {{loginComum.response.body.$.token}}
+
+### Admin com token admin (200)
+GET {{base}}/admin
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### CEP com timeout (504)
+GET {{base}}/cep/20040020
+Authorization: Bearer {{loginComum.response.body.$.token}}
